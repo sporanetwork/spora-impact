@@ -3,405 +3,599 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spora Network — Impact Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Spora Impact Dashboard</title>
+<!-- Standalone preview only. On sporanetwork.org the site's own fonts (Mokoto / IBM Plex Sans KR) are used automatically. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --forest: #1b3d2a;
-    --forest-mid: #2c5f42;
-    --forest-light: #52b788;
-    --gold: #c8973a;
-    --gold-pale: #fdf4e2;
-    --navy: #08306b;
-    --navy-mid: #2166ac;
-    --navy-light: #4393c3;
-    --navy-pale: #e8f2fb;
-    --ink: #1a1a1a;
-    --ink-mid: #444;
-    --ink-soft: #666;
-    --ink-faint: #999;
-    --surface: #fff;
-    --cream: #faf9f5;
-    --cream-mid: #f0ede3;
-    --border: #d8d4c8;
-    --border-light: #e8e4d8;
-  }
-
-  body { font-family: "Inter", sans-serif; background: var(--cream); color: var(--ink); line-height: 1.5; }
-
-  .topbar { background: var(--forest); padding: 0 2.5rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-mark { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: "Cormorant Garamond", serif; font-size: 17px; font-weight: 700; color: var(--forest); }
-  .brand-name { font-family: "Cormorant Garamond", serif; font-size: 1.2rem; font-weight: 700; color: #fff; line-height: 1.1; }
-  .brand-sub { font-size: 0.6rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1px; }
-  .topbar-right { display: flex; align-items: center; gap: 1rem; }
-  .topbar-tag { font-size: 0.62rem; color: rgba(255,255,255,0.28); font-style: italic; }
-  .mel-badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 4px; padding: 3px 9px; font-size: 0.6rem; color: rgba(255,255,255,0.4); letter-spacing: 0.09em; text-transform: uppercase; }
-
-  .page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-  .sec-label { font-size: 0.62rem; font-weight: 600; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.85rem; }
-
-  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
-  .kpi-card { background: var(--surface); border: 1.5px solid var(--border); border-top: 3px solid var(--navy); border-radius: 10px; padding: 1.25rem 1.25rem 1rem; }
-  .kpi-card.infra { border-top-color: var(--gold); }
-  .kpi-num { font-family: "Cormorant Garamond", serif; font-size: 3rem; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 6px; }
-  .kpi-card.infra .kpi-num { color: #854f0b; }
-  .kpi-label { font-size: 0.8rem; font-weight: 500; color: var(--ink-mid); line-height: 1.4; margin-bottom: 8px; }
-  .kpi-note { font-size: 0.68rem; color: var(--ink-faint); }
-  .kpi-verified { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; background: #eaf3de; color: #27500a; font-size: 0.6rem; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
-  .kpi-verified::before { content: "✓"; font-weight: 700; }
-  .kpi-school-note { display: inline-block; margin-top: 6px; font-size: 0.62rem; color: #854f0b; background: #fdf4e2; border: 1px solid #e0b86a; border-radius: 5px; padding: 3px 8px; text-decoration: none; transition: background 0.15s; }
-  .kpi-school-note:hover { background: #f5e4b8; }
-
-  .focus-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 0.75rem; }
-  .focus-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 1rem 0.85rem; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-  .focus-card:hover { border-color: var(--navy-light); background: var(--navy-pale); }
-  .focus-card.active { border: 2px solid var(--navy); background: var(--navy-pale); }
-  .focus-icon { font-size: 1.3rem; margin-bottom: 8px; display: block; }
-  .focus-name { font-size: 0.72rem; font-weight: 600; color: var(--ink); line-height: 1.35; margin-bottom: 5px; }
-  .focus-status { display: flex; align-items: center; gap: 4px; font-size: 0.62rem; }
-  .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-  .dot-active { background: #639922; }
-  .dot-collecting { background: #c8973a; }
-  .status-label-active { color: #3b6d11; }
-  .status-label-collecting { color: #854f0b; }
-
-  .detail-panel { background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--navy); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
-  .detail-name { font-family: "Cormorant Garamond", serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
-  .detail-desc { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 1.1rem; }
-  .metric-list { display: flex; flex-direction: column; gap: 9px; }
-  .metric-row { display: flex; align-items: center; gap: 10px; }
-  .metric-name { font-size: 0.75rem; color: var(--ink-soft); flex: 1; }
-  .metric-track { width: 110px; height: 5px; background: var(--cream-mid); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
-  .metric-fill { height: 100%; border-radius: 3px; background: var(--navy); }
-  .metric-val { font-size: 0.75rem; font-weight: 600; color: var(--ink); min-width: 80px; text-align: right; }
-  .metric-val.tbd { color: var(--ink-faint); font-style: italic; font-weight: 400; }
-  .metric-school-tag { font-size: 0.6rem; color: #854f0b; background: #fdf4e2; border: 1px solid #e0b86a; border-radius: 4px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; text-decoration: none; }
-  .metric-school-tag:hover { background: #f5e4b8; }
-
-  .collecting-box { background: var(--gold-pale); border: 1.5px solid #e0b86a; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
-  .collecting-box h3 { font-size: 0.75rem; font-weight: 600; color: #633806; margin-bottom: 0.85rem; }
-  .collecting-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .collecting-item { background: rgba(255,255,255,0.65); border: 1px solid rgba(200,151,58,0.25); border-radius: 7px; padding: 9px 11px; }
-  .collecting-item-name { font-size: 0.72rem; font-weight: 500; color: #412402; margin-bottom: 2px; }
-  .collecting-item-note { font-size: 0.65rem; color: #854f0b; }
-
-  .expansion-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; }
-  .expansion-intro { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 1rem; }
-  .country-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 1rem; }
-  .cpill { background: var(--cream); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: 0.7rem; color: var(--ink-soft); cursor: default; }
-  .cpill.ng { background: var(--navy-pale); border-color: var(--navy-light); color: var(--navy); font-weight: 600; }
-
-  .source-bar { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light); font-size: 0.65rem; color: var(--ink-faint); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-  .source-bar a { color: var(--navy-mid); text-decoration: none; }
-
-  @media (max-width: 700px) {
-    .kpi-row { grid-template-columns: 1fr; }
-    .focus-row { grid-template-columns: repeat(3, 1fr); }
-    .collecting-grid { grid-template-columns: 1fr 1fr; }
-  }
+  body { margin: 0; background: #f5ede8; }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">
-    <div class="brand-mark">S</div>
+<!-- =====================================================================
+     SPORA IMPACT DASHBOARD — START
+     To publish: in Squarespace, edit the Impact & Learning page, add a
+     Code block, and paste everything from this START comment down to the
+     END comment. (Scripts in Code blocks need a Business plan or higher.)
+
+     To update numbers: edit only the SPORA_DATA object in the <script>
+     near the bottom. Every number, school card, focus-area panel and the
+     project log are built from it, so each figure lives in one place.
+     ===================================================================== -->
+<div id="spora-impact">
+<style>
+  #spora-impact {
+    --sp-ink: #2e433a;
+    --sp-ink-soft: #52625a;
+    --sp-muted: #7f877c;
+    --sp-cream: #f5ede8;
+    --sp-card: #fffaf6;
+    --sp-line: #e2d6cc;
+    --sp-sage: #6e7868;
+    --sp-forest: #2e433a;
+    --sp-ok: #3d6a4c;
+    --sp-ok-soft: #e2ebe2;
+    --sp-gold: #9a6a1f;
+    --sp-gold-soft: #f4e5c9;
+    --sp-display: "mokoto-7gtgkd", "Michroma", "Arial Black", sans-serif;
+    --sp-body: "ibm-plex-sans-kr-idgb3l", "IBM Plex Sans", system-ui, sans-serif;
+
+    font-family: var(--sp-body);
+    color: var(--sp-ink);
+    background: var(--sp-cream);
+    line-height: 1.5;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 56px;
+    box-sizing: border-box;
+  }
+  #spora-impact *, #spora-impact *::before, #spora-impact *::after { box-sizing: border-box; }
+  #spora-impact h2, #spora-impact h3, #spora-impact h4, #spora-impact p { margin: 0; padding: 0; }
+  #spora-impact a { color: inherit; }
+
+  /* ---------- shared ---------- */
+  #spora-impact .sp-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-sage); margin-bottom: 10px; }
+  #spora-impact .sp-h2 { font-family: var(--sp-display); font-weight: 400; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; text-transform: uppercase; color: var(--sp-ink); margin-bottom: 8px; }
+  #spora-impact .sp-lede { font-size: 16px; color: var(--sp-ink-soft); max-width: 640px; }
+  #spora-impact .sp-section { margin-top: 56px; }
+  #spora-impact .sp-section-head { margin-bottom: 20px; }
+  #spora-impact .sp-card { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 14px; }
+  #spora-impact .sp-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  #spora-impact .sp-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  #spora-impact .sp-pill.ok { background: var(--sp-ok-soft); color: var(--sp-ok); }
+  #spora-impact .sp-pill.wip { background: var(--sp-gold-soft); color: var(--sp-gold); }
+  #spora-impact .sp-num { font-variant-numeric: tabular-nums; }
+  #spora-impact .sp-section { scroll-margin-top: 90px; }
+
+  /* ---------- section links ---------- */
+  #spora-impact .sp-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--sp-line); }
+  #spora-impact .sp-nav a { font-size: 13px; font-weight: 500; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--sp-line); background: var(--sp-card); color: var(--sp-ink); }
+  #spora-impact .sp-nav a:hover { border-color: var(--sp-sage); }
+  #spora-impact .sp-nav a:focus-visible { outline: 2px solid var(--sp-forest); outline-offset: 2px; }
+
+  /* ---------- hero ---------- */
+  #spora-impact .sp-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--sp-line); }
+  #spora-impact .sp-hero h2 { font-family: var(--sp-display); font-weight: 400; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.1; text-transform: uppercase; margin-bottom: 12px; }
+  #spora-impact .sp-asof { font-size: 13px; color: var(--sp-muted); text-align: right; }
+  #spora-impact .sp-asof strong { display: block; color: var(--sp-ink); font-size: 15px; font-weight: 600; }
+
+  /* ---------- KPIs ---------- */
+  #spora-impact .sp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  #spora-impact .sp-kpi { padding: 22px 20px 18px; }
+  #spora-impact .sp-kpi-num { font-family: var(--sp-display); font-size: clamp(36px, 4.6vw, 52px); line-height: 1; margin-bottom: 10px; color: var(--sp-forest); }
+  #spora-impact .sp-kpi-label { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  #spora-impact .sp-kpi-note { font-size: 13px; color: var(--sp-muted); }
+
+  /* ---------- overall impact ---------- */
+  #spora-impact .sp-impact { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; margin-top: 28px; }
+  #spora-impact .sp-impact-card { padding: 24px 22px 20px; }
+  #spora-impact .sp-impact-num { font-family: var(--sp-display); font-size: clamp(40px, 5.4vw, 62px); line-height: 1; margin-bottom: 12px; color: var(--sp-forest); white-space: nowrap; }
+  #spora-impact .sp-impact-num .sp-kpi-num { font-size: inherit; margin: 0; color: inherit; }
+  #spora-impact .sp-approx { font-size: .6em; vertical-align: .25em; margin-right: 2px; opacity: .7; }
+  #spora-impact .sp-impact-total { background: var(--sp-forest); border-color: var(--sp-forest); color: var(--sp-cream); }
+  #spora-impact .sp-impact-total .sp-impact-num { color: var(--sp-cream); }
+  #spora-impact .sp-impact-total .sp-kpi-note { color: rgba(245,237,232,.75); }
+  #spora-impact .sp-cohort { margin-top: 12px; padding: 12px 18px; border-radius: 10px; background: var(--sp-ok-soft); color: var(--sp-ok); font-size: 14px; }
+  #spora-impact .sp-cohort b { font-weight: 600; }
+
+  /* ---------- communities ---------- */
+  #spora-impact .sp-communities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  #spora-impact .sp-community { padding: 20px; }
+  #spora-impact .sp-community h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  #spora-impact .sp-community ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  #spora-impact .sp-community li { font-size: 14px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
+  #spora-impact .sp-community li::before { content: "✓"; position: absolute; left: 0; color: var(--sp-ok); font-weight: 700; }
+
+  /* ---------- schools ---------- */
+  #spora-impact .sp-schools { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  #spora-impact .sp-school { padding: 24px 26px; }
+  #spora-impact .sp-school-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 18px; }
+  #spora-impact .sp-school-head .sp-pill { margin-bottom: 10px; }
+  #spora-impact .sp-school-head h3 { font-size: 20px; }
+  #spora-impact .sp-school-head .sp-school-facts { margin-bottom: 0; }
+  #spora-impact .sp-school-head .sp-school-students { border: 0; padding: 0; margin: 0; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+  #spora-impact .sp-school-head .sp-school-students b { font-size: 40px; line-height: 1; }
+  #spora-impact .sp-school-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #spora-impact .sp-done, #spora-impact .sp-needs-col { border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
+  #spora-impact .sp-done { background: var(--sp-ok-soft); }
+  #spora-impact .sp-done .sp-col-title { color: var(--sp-ok); }
+  #spora-impact .sp-needs-col { background: #fbf2e1; }
+  #spora-impact .sp-needs-col .sp-col-title { color: var(--sp-gold); }
+  #spora-impact .sp-school .sp-needs-col li::before { content: "•"; color: var(--sp-gold); }
+  #spora-impact .sp-school .sp-done li { color: var(--sp-ink); }
+  #spora-impact .sp-school h3 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  #spora-impact .sp-school-place { font-size: 13px; color: var(--sp-muted); margin-bottom: 14px; }
+  #spora-impact .sp-school-students { display: flex; align-items: baseline; gap: 8px; padding: 12px 0; border-top: 1px solid var(--sp-line); border-bottom: 1px solid var(--sp-line); margin-bottom: 14px; }
+  #spora-impact .sp-school-students b { font-family: var(--sp-display); font-weight: 400; font-size: 28px; }
+  #spora-impact .sp-school-students span { font-size: 13px; color: var(--sp-ink-soft); }
+  #spora-impact .sp-school-students.wip b { font-family: var(--sp-body); font-size: 15px; font-weight: 500; color: var(--sp-gold); }
+  #spora-impact .sp-school ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  #spora-impact .sp-school li { font-size: 14px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
+  #spora-impact .sp-school li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--sp-ok); font-weight: 700; }
+  #spora-impact .sp-school-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  #spora-impact .sp-school-link { font-weight: 500; color: var(--sp-sage); text-decoration: none; }
+  #spora-impact .sp-school-link:hover { text-decoration: underline; }
+
+  /* ---------- pipeline ---------- */
+  #spora-impact .sp-needbars-card { padding: 20px 22px; margin-bottom: 14px; }
+  #spora-impact .sp-needbars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+  #spora-impact .sp-needbar { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 12px; font-size: 14px; }
+  #spora-impact .sp-needbar-track { height: 8px; border-radius: 4px; background: var(--sp-line); overflow: hidden; }
+  #spora-impact .sp-needbar-track i { display: block; height: 100%; border-radius: 4px; background: var(--sp-gold); }
+  #spora-impact .sp-needbar small { font-size: 12px; color: var(--sp-muted); text-align: right; }
+  #spora-impact .sp-pipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  #spora-impact .sp-pipe-card { padding: 20px; display: flex; flex-direction: column; }
+  #spora-impact .sp-pipe-card > .sp-pill { align-self: flex-start; margin-bottom: 10px; }
+  #spora-impact .sp-pipe-card h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  #spora-impact .sp-pipe-card ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  #spora-impact .sp-pipe-card li { font-size: 14px; color: var(--sp-ink-soft); padding-left: 16px; position: relative; }
+  #spora-impact .sp-pipe-card li::before { content: "•"; position: absolute; left: 2px; color: var(--sp-gold); }
+  #spora-impact .sp-pipe-cta { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--sp-forest); text-decoration: none; }
+  #spora-impact .sp-pipe-cta:hover { text-decoration: underline; }
+
+  /* ---------- focus areas ---------- */
+  #spora-impact .sp-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+  #spora-impact .sp-tab { font: inherit; text-align: left; cursor: pointer; padding: 14px 14px 12px; background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 12px; color: var(--sp-ink); transition: border-color .15s, background .15s; }
+  #spora-impact .sp-tab:hover { border-color: var(--sp-sage); }
+  #spora-impact .sp-tab:focus-visible { outline: 2px solid var(--sp-forest); outline-offset: 2px; }
+  #spora-impact .sp-tab[aria-selected="true"] { background: var(--sp-forest); border-color: var(--sp-forest); color: var(--sp-cream); }
+  #spora-impact .sp-tab-name { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; min-height: 2.6em; }
+  #spora-impact .sp-tab-meter { display: block; height: 4px; border-radius: 2px; background: var(--sp-line); overflow: hidden; margin-bottom: 6px; }
+  #spora-impact .sp-tab-meter i { display: block; height: 100%; background: var(--sp-ok); border-radius: 2px; }
+  #spora-impact .sp-tab[aria-selected="true"] .sp-tab-meter { background: rgba(245,237,232,.25); }
+  #spora-impact .sp-tab[aria-selected="true"] .sp-tab-meter i { background: var(--sp-cream); }
+  #spora-impact .sp-tab-count { font-size: 12px; opacity: .8; }
+
+  #spora-impact .sp-panel { padding: 26px 26px 24px; }
+  #spora-impact .sp-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  #spora-impact .sp-panel-head h3 { font-size: 22px; font-weight: 600; }
+  #spora-impact .sp-panel-blurb { font-size: 15px; color: var(--sp-ink-soft); max-width: 720px; margin-bottom: 22px; }
+  #spora-impact .sp-panel-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
+  #spora-impact .sp-col-title { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sp-muted); margin-bottom: 10px; }
+  #spora-impact .sp-delivered { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  #spora-impact .sp-stat { border: 1px solid var(--sp-line); border-radius: 10px; padding: 12px 14px; background: #fff; }
+  #spora-impact .sp-stat b { display: block; font-family: var(--sp-display); font-weight: 400; font-size: 26px; line-height: 1.1; margin-bottom: 4px; }
+  #spora-impact .sp-stat span { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
+  #spora-impact .sp-stat small { display: block; font-size: 12px; color: var(--sp-muted); margin-top: 4px; }
+  #spora-impact .sp-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  #spora-impact .sp-next li { font-size: 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border: 1px dashed #d9c39a; border-radius: 10px; background: #fdf7ec; }
+  #spora-impact .sp-empty { font-size: 14px; color: var(--sp-muted); font-style: italic; padding: 12px 0; }
+
+  #spora-impact .sp-tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--sp-cream); color: var(--sp-ink-soft); white-space: nowrap; }
+
+  /* ---------- footer band ---------- */
+  #spora-impact .sp-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #spora-impact .sp-band { padding: 26px; }
+  #spora-impact .sp-band.dark { background: var(--sp-forest); border-color: var(--sp-forest); color: var(--sp-cream); }
+  #spora-impact .sp-band h3 { font-family: var(--sp-display); font-weight: 400; font-size: 20px; text-transform: uppercase; margin-bottom: 10px; line-height: 1.25; }
+  #spora-impact .sp-band p { font-size: 15px; margin-bottom: 16px; }
+  #spora-impact .sp-band.dark p { color: rgba(245,237,232,.82); }
+  #spora-impact .sp-btn { display: inline-block; font-family: var(--sp-display); font-size: 14px; text-transform: uppercase; text-decoration: none; padding: 12px 22px; border-radius: 4px; background: var(--sp-sage); color: var(--sp-cream); margin-right: 8px; margin-top: 4px; }
+  #spora-impact .sp-btn.light { background: var(--sp-cream); color: var(--sp-forest); }
+  #spora-impact .sp-btn:hover { opacity: .9; }
+  #spora-impact .sp-map { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  #spora-impact .sp-map .sp-pill.ok { font-size: 13px; }
+  #spora-impact .sp-method { margin-top: 28px; font-size: 13px; color: var(--sp-muted); border-top: 1px solid var(--sp-line); padding-top: 16px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    #spora-impact .sp-kpis { grid-template-columns: repeat(2, 1fr); }
+    #spora-impact .sp-school-cols { grid-template-columns: 1fr; }
+    #spora-impact .sp-needbars { grid-template-columns: 1fr; }
+    #spora-impact .sp-impact { grid-template-columns: 1fr; }
+    #spora-impact .sp-communities { grid-template-columns: repeat(2, 1fr); }
+    #spora-impact .sp-tabs { grid-template-columns: repeat(2, 1fr); }
+    #spora-impact .sp-panel-cols { grid-template-columns: 1fr; }
+    #spora-impact .sp-bottom { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    #spora-impact { padding: 32px 16px 40px; }
+    #spora-impact .sp-asof { text-align: left; }
+    #spora-impact .sp-tab-name { min-height: 0; }
+    #spora-impact .sp-needbar { grid-template-columns: 110px 1fr 60px; gap: 8px; }
+    #spora-impact .sp-panel { padding: 20px 16px; }
+    #spora-impact .sp-school { padding: 20px 16px; }
+    #spora-impact .sp-school-head { flex-direction: column; gap: 12px; }
+    #spora-impact .sp-school-head .sp-school-students { flex-direction: row; align-items: baseline; gap: 8px; }
+  }
+</style>
+
+  <!-- Hero -->
+  <header class="sp-hero">
     <div>
-      <div class="brand-name">Spora Network</div>
-      <div class="brand-sub">Impact Dashboard &middot; 2026</div>
+      <div class="sp-eyebrow">Impact dashboard · Ogun State, Nigeria</div>
+      <h2>Every number<br>tells a story</h2>
+      <p class="sp-lede">What your gifts, mentorship and partnerships have delivered in Spora's partner schools and communities, and what we're measuring next.</p>
     </div>
-  </div>
-  <div class="topbar-right">
-    <span class="topbar-tag">Nigeria active program &middot; Continental expansion vision</span>
-    <span class="mel-badge">MEL Framework</span>
-  </div>
-</div>
+    <div class="sp-asof">Data as of<strong data-sp="asof"></strong></div>
+  </header>
 
-<div class="page">
+  <!-- Overall beneficiaries -->
+  <div class="sp-impact" data-sp="impact"></div>
+  <p class="sp-cohort" data-sp="cohort"></p>
 
-  <div class="sec-label">2026 Verified Outcomes &mdash; Nigeria</div>
-  <div class="kpi-row" id="kpi-row"></div>
+  <!-- Headline numbers -->
+  <div class="sp-kpis" data-sp="kpis"></div>
 
-  <div class="sec-label">5 Focus Areas &mdash; click to explore each program</div>
-  <div class="focus-row" id="focus-row"></div>
+  <!-- Section links -->
+  <nav class="sp-nav" aria-label="Dashboard sections">
+    <a href="#sp-schools">School profiles</a>
+    <a href="#sp-communities">Community projects</a>
+    <a href="#sp-focus">Focus areas</a>
+    <a href="#sp-next">Next projects</a>
+  </nav>
 
-  <div class="detail-panel" id="detail-panel"></div>
-
-  <div class="collecting-box">
-    <h3>Collecting next &mdash; Q4 2026 verified update</h3>
-    <div class="collecting-grid" id="collecting-grid"></div>
-  </div>
-
-  <div class="expansion-box">
-    <div class="sec-label">Continental expansion vision</div>
-    <p class="expansion-intro">
-      Spora Network's goal is to bring diaspora-led education programs to every country in Africa.
-      Nigeria is the first active program. All 55 other countries are part of the future expansion vision.
-    </p>
-    <div class="country-pills">
-      <span class="cpill ng">Nigeria &mdash; active 2026</span>
-      <span class="cpill">Ghana</span><span class="cpill">Kenya</span>
-      <span class="cpill">Ethiopia</span><span class="cpill">Tanzania</span>
-      <span class="cpill">South Africa</span><span class="cpill">Senegal</span>
-      <span class="cpill">Uganda</span><span class="cpill">Rwanda</span>
-      <span class="cpill">Cameroon</span><span class="cpill">Ivory Coast</span>
-      <span class="cpill">Malawi</span><span class="cpill">Zambia</span>
-      <span class="cpill">Zimbabwe</span>
-      <span class="cpill" style="color:var(--ink-faint);">+ 41 more countries</span>
+  <!-- Schools -->
+  <section class="sp-section" id="sp-schools">
+    <div class="sp-section-head">
+      <div class="sp-eyebrow">Where we work</div>
+      <h2 class="sp-h2">Partner school profiles</h2>
+      <p class="sp-lede">Every school in Spora's cohort is a partner school and part of the Spora community. Each profile shows what Spora has done at the school and what the school still needs, as reported in its own needs assessment.</p>
     </div>
-  </div>
+    <div class="sp-schools" data-sp="schools"></div>
+  </section>
 
-  <div class="source-bar">
-    <span>All data sourced from <a href="https://www.sporanetwork.org/impact-and-learning" target="_blank">sporanetwork.org/impact-and-learning</a> &middot; Updated April 2026 &middot; 501(c)(3) Nonprofit</span>
-    <span>Diaspora-led &middot; Community-driven &middot; Africa-focused</span>
-  </div>
+  <!-- Community projects -->
+  <section class="sp-section" id="sp-communities">
+    <div class="sp-section-head">
+      <div class="sp-eyebrow">Beyond the classroom</div>
+      <h2 class="sp-h2">Community projects</h2>
+      <p class="sp-lede">Solar street lights and clean water for the towns around our partner schools, so families, not just students, benefit.</p>
+    </div>
+    <div class="sp-communities" data-sp="communities"></div>
+  </section>
 
-</div>
+  <!-- Focus areas -->
+  <section class="sp-section" id="sp-focus">
+    <div class="sp-section-head">
+      <div class="sp-eyebrow">Five focus areas</div>
+      <h2 class="sp-h2">Progress by focus area</h2>
+      <p class="sp-lede">The bar shows how many of each area's indicators we can report today. The rest are in data collection.</p>
+    </div>
+    <div class="sp-tabs" role="tablist" aria-label="Focus areas" data-sp="tabs"></div>
+    <div class="sp-card sp-panel" role="tabpanel" data-sp="panel"></div>
+  </section>
+
+  <!-- Pipeline schools -->
+  <section class="sp-section" id="sp-next">
+    <div class="sp-section-head">
+      <div class="sp-eyebrow">Where we're going next</div>
+      <h2 class="sp-h2">Partner schools: next projects</h2>
+      <p class="sp-lede" data-sp="pipelede"></p>
+    </div>
+    <div class="sp-card sp-needbars-card">
+      <div class="sp-col-title">Most common needs across these partner schools</div>
+      <div class="sp-needbars" data-sp="needbars"></div>
+    </div>
+    <div class="sp-pipe" data-sp="pipeline"></div>
+  </section>
+
+  <!-- Expansion + CTA -->
+  <section class="sp-section sp-bottom">
+    <div class="sp-card sp-band">
+      <h3>One community at a time, across Africa.</h3>
+      <p>Nigeria is Spora's first active program. Our goal is to bring diaspora-led education programs to communities across the continent.</p>
+      <div class="sp-map"><span class="sp-pill ok">Nigeria · active</span><span class="sp-pill wip">More countries · planned</span></div>
+    </div>
+    <div class="sp-card sp-band dark">
+      <h3>Help us grow these numbers</h3>
+      <p>Your contribution opens digital labs, trains teachers and keeps students in school.</p>
+      <a class="sp-btn light" href="/donate">Donate</a>
+      <a class="sp-btn" href="/getinvolved">Get involved</a>
+    </div>
+  </section>
+
+  <p class="sp-method">How we count: figures come from Spora's program records and each partner school's Rural School Services &amp; Needs Assessment form, and are updated each reporting cycle. Students impacted is total enrollment at partner schools; community members impacted is an estimate of about 1,000 residents per community served, so figures marked "~" are approximate and some students may also be counted as community members. "Collecting" means the indicator is defined and data collection is under way; it will be published once confirmed.</p>
 
 <script>
+(function () {
+  /* ================== EDIT DATA HERE ================== */
+  var SPORA_DATA = {
+    asOf: "November 2026",
 
-const METRICS = {
+    /* confirmed: true once the school's profile form is in and Spora's actions there are confirmed.
+       facts / needs come from the school's Rural School Services & Needs Assessment form. */
+    schools: [
+      { id: "aks", name: "Akoore Secondary School",  place: "Ado-Odo/Ota, Ogun State", students: 240, link: "https://www.akooreschool.org/", confirmed: true,
+        facts: ["Community-run", "Founded 2024", "13 staff", "10 classrooms"],
+        needs: ["Daily meals for students from low-income homes", "A larger, better-stocked library", "More laptops and computers",
+                "More toilets for a growing enrollment", "More solar lighting", "Ceiling and roof repairs", "Sports facilities and equipment",
+                "A fully equipped first-aid kit"] },
+      { id: "mpo", name: "Methodist Primary School", place: "Odugbe, Ado-Odo/Ota, Ogun State", students: 235, link: null, confirmed: true,
+        facts: ["Public school", "Founded 1955", "5 staff", "4 classrooms"],
+        needs: ["Solar lighting in the school compound", "A bigger public address system", "A computer lab", "A school library", "A school feeding program"] },
+      { id: "ilp", name: "Ilupeju Community Primary School 1", place: "Iyana Iyesi, Ota, Ogun State", students: 281, link: null, confirmed: true,
+        facts: ["Public school", "Founded 1992", "8 staff", "3 classrooms"],
+        needs: ["A security fence around the school", "Chairs and tables for learners", "A standard computer lab",
+                "Renovation of a three-classroom block and office", "A school library", "A school feeding program"] },
+      { id: "spa", name: "St Paul's African Church Primary School", place: "Akoore, Ado-Odo/Ota, Ogun State", students: 120, link: "https://www.akooreschool.org/", confirmed: true,
+        facts: ["Also known as Akoore Primary", "Public school", "Founded 1923", "2 staff", "4 classrooms"],
+        needs: ["More teachers: 2 staff for 120 students", "Reliable electricity", "A computer lab", "A school library", "A school feeding program"] },
+      { id: "amb", name: "Ambord Model Nursery and Primary School", place: "Lafenwa, Itele, Ota, Ogun State", students: 50, link: null, confirmed: true,
+        facts: ["Private school", "Founded 2019", "7 staff", "10 classrooms"],
+        needs: ["Reliable electricity", "Computers, a printer and a photocopier", "A solar-powered water pump", "Library and laboratory equipment",
+                "Playground equipment: swings, merry-go-round, see-saw", "Paved (interlocking) school grounds", "A school feeding program"] }
+    ],
 
-  verified: [
-    {
-      value: 475,
-      label: "Students impacted",
-      note:  "Akoore Secondary (240) + Methodist Primary Odugbe (235) &middot; 2026",
-      schoolNote: null
-    },
-    {
-      value: 250,
-      label: "Students' tuition funded",
-      note:  "Akoore Primary &amp; Secondary &middot; 2026 school year",
-      schoolNote: null
-    },
-    {
-      value: 4,
-      label: "Desktops deployed to library",
-      note:  "School library &middot; 2026",
-      schoolNote: null
-    },
-    {
-      value: 3,
-      label: "Schools renovated",
-      note:  "Akoore Primary &amp; Secondary, Methodist Primary Odugbe &middot; 2026",
-      schoolNote: "Akoore School",
-      schoolLink: "https://www.akooreschool.org/"
-    },
-    {
-      value: 50,
-      label: "Desks &amp; chairs supplied",
-      note:  "Akoore Secondary School &middot; March 2026",
-      schoolNote: "Akoore Secondary School",
-      schoolLink: "https://www.akooreschool.org/"
-    },
-    {
-      value: 1,
-      label: "Portable water tank installed",
-      note:  "Akoore Secondary School &middot; March 2026",
-      schoolNote: "Akoore Secondary School",
-      schoolLink: "https://www.akooreschool.org/"
-    },
-    {
-      value: 2,
-      label: "Solar lights deployed",
-      note:  "Akoore Secondary School &middot; March 2026",
-      schoolNote: "Akoore Secondary School",
-      schoolLink: "https://www.akooreschool.org/"
-    },
-    {
-      value: 3,
-      label: "Science labs built &amp; equipped",
-      note:  "Biology, Chemistry &amp; Physics &middot; Akoore Secondary",
-      schoolNote: "Akoore Secondary School",
-      schoolLink: "https://www.akooreschool.org/"
-    },
-    {
-      value: 4,
-      label: "School bathrooms constructed",
-      note:  "Methodist Primary School, Odugbe &middot; 2026",
-      schoolNote: "Methodist Primary School, Odugbe",
-      schoolLink: null
-    },
-    {
-      value: 1,
-      label: "Portable water system installed",
-      note:  "Methodist Primary School, Odugbe &middot; 2026",
-      schoolNote: "Methodist Primary School, Odugbe",
-      schoolLink: null
-    },
-  ],
+    /* Community projects outside the school gates. beneficiaries = approximate residents served. */
+    communities: [
+      { id: "odugbe",   name: "Odugbe",   beneficiaries: 1000, projects: ["Solar street lights", "Solar-powered water system"] },
+      { id: "akoore",   name: "Akoore",   beneficiaries: 1000, projects: ["Solar street lights", "Solar-powered water system"] },
+      { id: "lanisa",   name: "Lanisa",   beneficiaries: 1000, projects: ["Solar street lights"] },
+      { id: "fagbohun", name: "Fagbohun", beneficiaries: 1000, projects: ["Solar street lights"] }
+    ],
 
-  focuses: [
-    {
-      icon: "📚",
-      name: "Education access",
-      status: "active",
-      desc: "Expanding opportunities for children &mdash; especially girls and marginalized youth &mdash; to attend and stay in school. Spora supports 475 students across Akoore Secondary School (240 students) and Methodist Primary School, Odugbe (235 students). 250 students' tuition is directly funded across the Akoore schools.",
-      metrics: [
-        { name: "Total students enrolled",    value: 475,  display: "475",       verified: true  },
-        { name: "Students' tuition funded",   value: 250,  display: "250",       verified: true  },
-        { name: "Textbooks &amp; supplies",   value: null, display: "Collecting", verified: false },
-        { name: "Scholarships awarded",       value: null, display: "Collecting", verified: false },
-        { name: "Enrollment equity data",     value: null, display: "Collecting", verified: false },
-      ]
-    },
-    {
-      icon: "💡",
-      name: "Digital learning",
-      status: "active",
-      desc: "Equipping schools with technology, internet access, and digital literacy. Preparing learners for the future economy through access to digital tools and e-learning platforms.",
-      metrics: [
-        { name: "Desktops deployed",          value: 4,    display: "4",         verified: true  },
-        { name: "CS teacher placed",          value: 1,    display: "1",         verified: true  },
-        { name: "Solar lights deployed",    value: 2,    display: "2",         verified: true  },
-        { name: "Laptops distributed",        value: null, display: "Collecting", verified: false },
-        { name: "E-learning access",          value: null, display: "Collecting", verified: false },
-      ]
-    },
-    {
-      icon: "🏗️",
-      name: "Infrastructure",
-      status: "active",
-      desc: "Building and rehabilitating safe, modern classrooms and learning spaces. Spora has renovated <a href=\"https://www.akooreschool.org/\" target=\"_blank\" style=\"color:var(--navy-mid);font-weight:500;\">Akoore Primary and Secondary Schools ↗</a> and Methodist Primary School in Odugbe, Nigeria. Investments include a fully equipped science lab building (Biology, Chemistry, Physics), 4 school bathrooms, and a portable water system at Methodist Primary.",
-      metrics: [
-        { name: "Schools renovated",                 value: 3,    display: "3 &mdash; Akoore Primary, Secondary &amp; Methodist Odugbe", verified: true,  schoolTag: true, schoolLink: "https://www.akooreschool.org/" },
-        { name: "Science labs built &amp; equipped", value: 3,    display: "3 (Bio, Chem, Physics)", verified: true  },
-        { name: "School bathrooms constructed",      value: 4,    display: "4",         verified: true  },
-        { name: "Portable water system installed",   value: 1,    display: "1",         verified: true  },
-        { name: "Desks &amp; chairs supplied",       value: 50,   display: "50 sets",   verified: true  },
-        { name: "Water tank (Akoore Secondary)",     value: 1,    display: "1",         verified: true  },
-        { name: "Solar lights deployed",           value: 2,    display: "2",         verified: true  },
-        { name: "Latrines installed",                value: null, display: "Collecting", verified: false },
-      ]
-    },
-    {
-      icon: "⚡",
-      name: "Gender equality",
-      status: "collecting",
-      desc: "Empowering girls by providing hygiene products and disability tools. Building inclusive learning environments so every child can succeed regardless of gender or ability.",
-      metrics: [
-        { name: "Hygiene kits distributed",   value: null, display: "Collecting", verified: false },
-        { name: "Disability tools provided",  value: null, display: "Collecting", verified: false },
-        { name: "Girls' enrollment rate",     value: null, display: "Collecting", verified: false },
-      ]
-    },
-    {
-      icon: "🌱",
-      name: "Community",
-      status: "collecting",
-      desc: "Promoting local ownership and resilience through programs that improve livelihoods, access to clean water, and environmental sustainability. Every initiative is community-driven and built to last.",
-      metrics: [
-        { name: "Teachers trained",           value: null, display: "Collecting", verified: false },
-        { name: "Community partners",         value: null, display: "Collecting", verified: false },
-        { name: "Local ownership programs",   value: null, display: "Collecting", verified: false },
-      ]
-    }
-  ],
+    /* Partner schools in the cohort (needs form received) where Spora has not yet delivered work.
+       They are not counted in the impact totals. tags feed the "most common needs" chart (keys in needLabels). */
+    pipeline: [
+      { name: "Local Government School 3, Joju", place: "Joju, Sango Ota, Ogun State", students: 506,
+        facts: ["Public school", "Founded 1981", "9 staff", "4 classrooms"],
+        needs: ["Renovation of a four-classroom block and office", "A security fence around the school", "Chairs and tables for learners", "Piped water", "A computer lab and library"],
+        tags: ["classrooms", "fence", "furniture", "water", "computers", "library", "feeding"] },
+      { name: "Saint Peter's African Church School II", place: "Iyesi, Ota, Ogun State", students: 292,
+        facts: ["Public school", "Founded 2015", "10 staff", "7 classrooms"],
+        needs: ["A perimeter fence", "Classroom furniture", "Water access", "Electricity", "An equipped library"],
+        tags: ["fence", "furniture", "water", "power", "library", "computers", "feeding"] },
+      { name: "Community Comprehensive College", place: "Idofa, Imeko Afon, Ogun State", students: 218,
+        facts: ["Government school", "Founded 2004", "14 staff", "6 classrooms"],
+        needs: ["Working toilets: students currently leave school grounds to relieve themselves", "Electricity", "A school feeding program"],
+        tags: ["sanitation", "power", "feeding"] },
+      { name: "Local Government School 3 Annex, Anisere", place: "Anisere, Sango Ota, Ogun State", students: 186,
+        facts: ["Public school", "Founded 2023", "3 staff", "5 classrooms"],
+        needs: ["Toilets", "Water access", "Electricity", "More teachers: 3 staff for 186 students", "A computer lab and library"],
+        tags: ["sanitation", "water", "power", "teachers", "computers", "library", "feeding"] },
+      { name: "Destiny Builders Group of Schools", place: "Oloruta, Odugbe, Ado-Odo/Ota, Ogun State", students: 150,
+        facts: ["Private school", "Founded 2019", "9 staff", "5 classrooms"],
+        needs: ["Completing four classrooms under construction", "Solar street lights", "Water access", "Marker boards and a photocopier", "A computer lab and library"],
+        tags: ["classrooms", "power", "water", "computers", "library"] }
+    ],
+    needLabels: { water: "Water access", power: "Electricity / solar", computers: "Computer lab", library: "Library", feeding: "School feeding",
+                  sanitation: "Toilets", classrooms: "Classroom building", fence: "Security fence", furniture: "Desks & chairs", teachers: "More teachers" },
 
-  collecting: [
-    { name: "Textbooks &amp; supplies",       note: "Data collection in progress" },
-    { name: "Latrines installed",             note: "Data collection in progress" },
-    { name: "Teachers trained",               note: "Data collection in progress" },
-    { name: "Scholarships awarded",           note: "Data collection in progress" },
-    { name: "Gender equity enrollment",       note: "Data collection in progress" },
-    { name: "Hygiene kits distributed",       note: "Data collection in progress" },
-    { name: "Laptops distributed",            note: "Data collection in progress" },
-    { name: "E-learning access",              note: "Data collection in progress" },
-  ]
+    focusAreas: [
+      { id: "access",    name: "Education Access",            blurb: "Expanding opportunities for children, especially girls and marginalized youth, to attend and stay in school, by removing barriers such as school fees, distance and lack of resources." },
+      { id: "infra",     name: "Infrastructure Development",  blurb: "Building and rehabilitating safe, modern, community-centered schools and learning spaces, including clean water, sanitation and facilities that support inclusive learning." },
+      { id: "digital",   name: "Digital Learning & Innovation", blurb: "Bridging the digital divide by equipping schools with technology, internet access and digital literacy, preparing learners for the future economy." },
+      { id: "gender",    name: "Gender Equality & Inclusion", blurb: "Empowering girls with basic needs such as hygiene products, and giving children with disabilities the tools to succeed." },
+      { id: "community", name: "Community Sustainability",    blurb: "Promoting local ownership and resilience through programs that improve livelihoods, access to clean water and environmental sustainability." }
+    ],
 
-};
+    /* status: "reported" (has a confirmed value) or "collecting" (value: null).
+       schools: ids from the list above; [] = site not yet assigned.
+       communities: ids from the communities list, for projects outside schools.
+       date: "YYYY" or "YYYY-MM". short: wording used on the school cards (shortBy overrides it for one school). */
+    indicators: [
+      { focus: "access",  label: "Student scholarships funded", value: 240, status: "reported", schools: ["aks"], date: "2026",           detail: "2026 school dues paid for every enrolled student", short: "2026 school dues paid for all 240 students" },
+      { focus: "infra",   label: "Science labs established",    value: 3,   status: "reported", schools: ["aks"], date: "2026",           detail: "Biology, Chemistry & Physics · $2,500 donation", short: "Science labs (Biology, Chemistry, Physics), $2,500 donation" },
+      { focus: "infra",   label: "Desk & chair sets donated",   value: 50,  status: "reported", schools: ["aks"], date: "2026",           short: "50 desk & chair sets" },
+      { focus: "infra",   label: "Schools given solar lights",  value: 3,   status: "reported", schools: ["aks", "spa", "amb"], date: "2026", detail: "Akoore Secondary (2 lights), St Paul's African Church Primary, Ambord Model", short: "Solar lights", shortBy: { aks: "2 solar lights" } },
+      { focus: "digital", label: "Printer donated",             value: 1,   status: "reported", schools: ["aks"], date: "2026",           short: "Printer" },
+      { focus: "infra",   label: "Schools renovated",           value: 2,   status: "reported", schools: ["mpo", "ilp"], date: "2026", short: "School renovated" },
+      { focus: "infra",   label: "School roof replaced",        value: 1,   status: "reported", schools: ["ilp"], date: "2026",           short: "Roof replaced across the school building" },
+      { focus: "infra",   label: "Bathrooms & sanitation areas renovated", value: 1, status: "reported", schools: ["ilp"], date: "2026",  short: "Bathrooms and sanitation areas renovated" },
+      { focus: "infra",   label: "Schools fully repainted",     value: 2,   status: "reported", schools: ["ilp", "mpo"], date: "2026",    short: "Entire school repainted" },
+      { focus: "infra",   label: "School bathrooms built", value: 4,  status: "reported", schools: ["mpo"], date: "2026", detail: "School previously had no sanitation facilities", short: "4 bathrooms built" },
+      { focus: "infra",   label: "Solar-powered water system installed", value: 1, status: "reported", schools: ["mpo"], date: "2026", detail: "School previously had no water access", short: "Solar-powered water system" },
+      { focus: "digital", label: "Computers in new computer lab", value: 4, status: "reported", schools: ["aks"], date: "2026",           detail: "Computer lab set up with 4 desktop computers", short: "Computer lab with 4 computers" },
+      { focus: "digital", label: "Computer science teacher placed", value: 1, status: "reported", schools: ["aks"], date: "2026",       short: "Computer science teacher placed" },
 
-// KPI cards — 3-column grid per row
-const kpiRow = document.getElementById('kpi-row');
-METRICS.verified.forEach((m, i) => {
-  const card = document.createElement('div');
-  card.className = 'kpi-card' + (m.schoolNote ? ' infra' : '');
-  card.innerHTML = `
-    <div class="kpi-num" data-target="${m.value}" id="kn${i}">0</div>
-    <div class="kpi-label">${m.label}</div>
-    <div class="kpi-note">${m.note}</div>
-    ${m.schoolNote ? (m.schoolLink ? `<a href="${m.schoolLink}" target="_blank" class="kpi-school-note">🏫 ${m.schoolNote} ↗</a>` : `<span class="kpi-school-note">🏫 ${m.schoolNote}</span>`) : ''}
-    <span class="kpi-verified">Verified &middot; sporanetwork.org</span>
-  `;
-  kpiRow.appendChild(card);
-});
+      { focus: "community", label: "Communities with solar street lights", value: 4, status: "reported", schools: [], communities: ["odugbe", "akoore", "lanisa", "fagbohun"], date: "", detail: "About 1,000 residents in each community" },
+      { focus: "community", label: "Community solar-powered water systems", value: 2, status: "reported", schools: [], communities: ["odugbe", "akoore"], date: "", detail: "Clean water for about 2,000 residents" },
 
-// Focus cards
-const focusRow = document.getElementById('focus-row');
-METRICS.focuses.forEach((f, i) => {
-  const card = document.createElement('div');
-  card.className = 'focus-card' + (i === 0 ? ' active' : '');
-  const isActive = f.status === 'active';
-  card.innerHTML = `
-    <span class="focus-icon">${f.icon}</span>
-    <div class="focus-name">${f.name}</div>
-    <div class="focus-status">
-      <span class="status-dot ${isActive ? 'dot-active' : 'dot-collecting'}"></span>
-      <span class="${isActive ? 'status-label-active' : 'status-label-collecting'}">
-        ${isActive ? 'Active' : 'Collecting'}
-      </span>
-    </div>
-  `;
-  card.addEventListener('click', () => showDetail(i));
-  focusRow.appendChild(card);
-});
+      { focus: "access",    label: "Textbooks & supplies distributed", value: null, status: "collecting" },
+      { focus: "digital",   label: "Laptops distributed",           value: null, status: "collecting" },
+      { focus: "digital",   label: "Students with e-learning access", value: null, status: "collecting" },
+      { focus: "gender",    label: "Hygiene kits distributed",      value: null, status: "collecting" },
+      { focus: "gender",    label: "Disability tools provided",     value: null, status: "collecting" },
+      { focus: "gender",    label: "Girls' share of enrollment",    value: null, status: "collecting" },
+      { focus: "community", label: "Teachers trained",              value: null, status: "collecting" },
+      { focus: "community", label: "Community partners",            value: null, status: "collecting" },
+      { focus: "community", label: "Local ownership programs",      value: null, status: "collecting" }
+    ],
 
-// Detail panel
-function showDetail(i) {
-  document.querySelectorAll('.focus-card').forEach((c, j) => c.classList.toggle('active', j === i));
-  const f = METRICS.focuses[i];
-  const verifiedVals = f.metrics.filter(m => m.verified).map(m => m.value || 0);
-  const maxVal = verifiedVals.length ? Math.max(...verifiedVals, 1) : 1;
-  const rows = f.metrics.map(m => {
-    const pct = m.verified ? Math.min(Math.round((m.value / maxVal) * 100), 100) : 0;
-    const schoolTag = m.schoolTag ? `<a href="${m.schoolLink}" target="_blank" class="metric-school-tag">Akoore Schools ↗</a>` : '';
-    return `
-      <div class="metric-row">
-        <span class="metric-name">${m.name}</span>
-        <div class="metric-track"><div class="metric-fill" style="width:${pct}%;"></div></div>
-        <span class="metric-val ${m.verified ? '' : 'tbd'}">${m.display}${schoolTag}</span>
-      </div>`;
-  }).join('');
-  document.getElementById('detail-panel').innerHTML = `
-    <div class="detail-name">${f.icon} ${f.name}</div>
-    <div class="detail-desc">${f.desc}</div>
-    <div class="metric-list">${rows}</div>
-  `;
-}
-showDetail(0);
-
-// Collecting grid
-const cGrid = document.getElementById('collecting-grid');
-METRICS.collecting.forEach(c => {
-  const item = document.createElement('div');
-  item.className = 'collecting-item';
-  item.innerHTML = `<div class="collecting-item-name">${c.name}</div><div class="collecting-item-note">${c.note}</div>`;
-  cGrid.appendChild(item);
-});
-
-// Animate counters
-function animCount(el, target) {
-  let s = 0;
-  const step = ts => {
-    if (!s) s = ts;
-    const p = Math.min((ts - s) / 1000, 1);
-    const e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(e * target);
-    if (p < 1) requestAnimationFrame(step);
-    else el.textContent = target;
+    /* Headline tiles: label must match an indicator above. */
+    headline: ["Student scholarships funded", "Schools renovated", "Science labs established", "Communities with solar street lights"]
   };
-  requestAnimationFrame(step);
-}
-setTimeout(() => {
-  METRICS.verified.forEach((m, i) => {
-    animCount(document.getElementById(`kn${i}`), m.value);
-  });
-}, 300);
+  /* ================ END OF DATA ================ */
 
+  var root = document.getElementById("spora-impact");
+  var $ = function (k) { return root.querySelector('[data-sp="' + k + '"]'); };
+  var D = SPORA_DATA;
+  var reported = D.indicators.filter(function (x) { return x.status === "reported"; });
+  var schoolById = {}; D.schools.forEach(function (s) { schoolById[s.id] = s; });
+  var focusById = {}; D.focusAreas.forEach(function (f) { focusById[f.id] = f; });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
+  /* A reported item with no count yet (value: null) shows a check mark. */
+  function qty(x) { return x.value == null ? "✓" : fmt(x.value); }
+  function placeOf(x) {
+    if (x.communities) return x.communities.map(function (id) { return communityById[id] ? communityById[id].name : id; }).join(", ") + " communities";
+    return schoolNames(x.schools);
+  }
+  function schoolNames(ids) {
+    if (!ids || !ids.length) return "Site to be confirmed";
+    return ids.map(function (id) { return schoolById[id] ? schoolById[id].name.replace(" School", "") : id; }).join(", ");
+  }
+
+  $("asof").textContent = D.asOf;
+
+  /* Overall beneficiaries: students from partner-school enrollment, community members from approximate town counts */
+  var C = D.communities || [];
+  var communityById = {}; C.forEach(function (c) { communityById[c.id] = c; });
+  var studentTotal = D.schools.reduce(function (n, s) { return n + (s.students || 0); }, 0);
+  var communityTotal = C.reduce(function (n, c) { return n + (c.beneficiaries || 0); }, 0);
+  $("impact").innerHTML = [
+    { n: studentTotal + communityTotal, label: "People impacted", note: "Students and community members combined", approx: true, cls: " sp-impact-total" },
+    { n: studentTotal, label: "Students impacted", note: "Enrolled at the " + D.schools.length + " partner schools where projects are complete", approx: false, cls: "" },
+    { n: communityTotal, label: "Community members impacted", note: "About 1,000 residents in each of " + C.length + " communities", approx: true, cls: "" }
+  ].map(function (k) {
+    return '<div class="sp-card sp-impact-card' + k.cls + '">' +
+      '<div class="sp-impact-num">' + (k.approx ? '<span class="sp-approx">~</span>' : '') + '<span class="sp-kpi-num sp-num" data-target="' + k.n + '">' + fmt(k.n) + '</span></div>' +
+      '<div class="sp-kpi-label">' + k.label + '</div><div class="sp-kpi-note">' + k.note + '</div></div>';
+  }).join("");
+
+  /* Cohort summary: every school in the cohort is a partner school */
+  var cohortSchools = D.schools.length + (D.pipeline || []).length;
+  var cohortStudents = studentTotal + (D.pipeline || []).reduce(function (n, s) { return n + (s.students || 0); }, 0);
+  $("cohort").innerHTML = "Spora's cohort: <b>" + cohortSchools + " partner schools</b> serving <b>" + fmt(cohortStudents) + " students</b>, plus <b>" + C.length + " communities</b>. " +
+    "Projects are complete at " + D.schools.length + " schools so far.";
+
+  /* Community cards */
+  $("communities").innerHTML = C.map(function (c) {
+    return '<article class="sp-card sp-community"><h3>' + esc(c.name) + '</h3>' +
+      '<div class="sp-school-students"><b class="sp-num">~' + fmt(c.beneficiaries) + '</b><span>residents benefiting</span></div>' +
+      '<ul>' + c.projects.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join("") + '</ul></article>';
+  }).join("");
+
+  /* Headline KPIs */
+  $("kpis").innerHTML = D.headline.map(function (label) {
+    var m = reported.filter(function (x) { return x.label === label; })[0];
+    if (!m) return "";
+    return '<div class="sp-card sp-kpi">' +
+      '<div class="sp-kpi-num sp-num" data-target="' + m.value + '">' + fmt(m.value) + '</div>' +
+      '<div class="sp-kpi-label">' + esc(m.label) + '</div>' +
+      '<div class="sp-kpi-note">' + esc(m.detail || placeOf(m)) + '</div></div>';
+  }).join("");
+
+  /* School cards */
+  $("schools").innerHTML = D.schools.map(function (s) {
+    var items = reported.filter(function (x) { return x.schools.indexOf(s.id) > -1 && x.label !== "Students reached"; });
+    var students = s.students != null
+      ? '<div class="sp-school-students"><b class="sp-num">' + fmt(s.students) + '</b><span>students enrolled</span></div>'
+      : '<div class="sp-school-students wip"><b>Enrollment being collected</b></div>';
+    var status = s.confirmed
+      ? '<span class="sp-pill ok">Confirmed by school form</span>'
+      : '<span class="sp-pill wip">Awaiting school form</span>';
+    var facts = s.facts ? '<div class="sp-school-facts">' + s.facts.map(function (f) { return '<span class="sp-tag">' + esc(f) + '</span>'; }).join("") + '</div>' : '';
+    var done = '<div class="sp-done"><div class="sp-col-title">What Spora has done</div><ul>' +
+      items.map(function (x) { return '<li>' + esc((x.shortBy && x.shortBy[s.id]) || x.short || (fmt(x.value) + " " + x.label.toLowerCase())) + '</li>'; }).join("") + '</ul></div>';
+    var needs = '<div class="sp-needs-col"><div class="sp-col-title">What the school still needs</div>' +
+      (s.needs && s.needs.length ? '<ul>' + s.needs.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>' +
+        '<a class="sp-pipe-cta" href="/donate">Help meet these needs →</a>' : '<p class="sp-empty">Needs assessment coming soon.</p>') + '</div>';
+    return '<article class="sp-card sp-school">' +
+      '<div class="sp-school-head"><div>' + status +
+        '<h3>' + esc(s.name) + '</h3><div class="sp-school-place">' + esc(s.place) +
+        (s.link ? ' · <a class="sp-school-link" href="' + s.link + '" target="_blank" rel="noopener">School website ↗</a>' : '') + '</div>' + facts +
+      '</div>' + students + '</div>' +
+      '<div class="sp-school-cols">' + done + needs + '</div>' +
+      '</article>';
+  }).join("");
+
+  /* Pipeline schools */
+  var P = D.pipeline || [];
+  var pipeStudents = P.reduce(function (n, s) { return n + (s.students || 0); }, 0);
+  $("pipelede").textContent = P.length + " more partner schools in Spora's cohort, serving " + fmt(pipeStudents) + " students, have completed our needs assessment. These are the projects your support can fund next.";
+  var tagCounts = {};
+  P.forEach(function (s) { (s.tags || []).forEach(function (t) { tagCounts[t] = (tagCounts[t] || 0) + 1; }); });
+  $("needbars").innerHTML = Object.keys(tagCounts)
+    .sort(function (a, b) { return tagCounts[b] - tagCounts[a]; })
+    .map(function (t) {
+      return '<div class="sp-needbar"><span>' + esc(D.needLabels[t] || t) + '</span>' +
+        '<span class="sp-needbar-track"><i style="width:' + Math.round(tagCounts[t] / P.length * 100) + '%"></i></span>' +
+        '<small>' + tagCounts[t] + ' of ' + P.length + '</small></div>';
+    }).join("");
+  $("pipeline").innerHTML = P.slice().sort(function (a, b) { return b.students - a.students; }).map(function (s) {
+    return '<article class="sp-card sp-pipe-card"><span class="sp-pill wip">Partner school · next project</span>' +
+      '<h3>' + esc(s.name) + '</h3><div class="sp-school-place">' + esc(s.place) + '</div>' +
+      '<div class="sp-school-facts">' + s.facts.map(function (f) { return '<span class="sp-tag">' + esc(f) + '</span>'; }).join("") + '</div>' +
+      '<div class="sp-school-students"><b class="sp-num">' + fmt(s.students) + '</b><span>students enrolled</span></div>' +
+      '<div class="sp-col-title">Top needs</div><ul>' + s.needs.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>' +
+      '<a class="sp-pipe-cta" href="/donate">Support this school →</a></article>';
+  }).join("");
+
+  /* Focus areas */
+  var tabsEl = $("tabs"), panelEl = $("panel");
+  function focusStats(id) {
+    var all = D.indicators.filter(function (x) { return x.focus === id; });
+    var done = all.filter(function (x) { return x.status === "reported"; });
+    return { all: all, done: done, next: all.filter(function (x) { return x.status !== "reported"; }) };
+  }
+  tabsEl.innerHTML = D.focusAreas.map(function (f, i) {
+    var st = focusStats(f.id), pct = st.all.length ? Math.round(st.done.length / st.all.length * 100) : 0;
+    return '<button class="sp-tab" role="tab" id="sp-tab-' + f.id + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-focus="' + f.id + '">' +
+      '<span class="sp-tab-name">' + esc(f.name) + '</span>' +
+      '<span class="sp-tab-meter"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="sp-tab-count">' + st.done.length + ' of ' + st.all.length + ' reporting</span></button>';
+  }).join("");
+
+  function showFocus(id) {
+    var f = focusById[id], st = focusStats(id);
+    [].forEach.call(tabsEl.children, function (b) {
+      var on = b.getAttribute("data-focus") === id;
+      b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    });
+    panelEl.setAttribute("aria-labelledby", "sp-tab-" + id);
+    var pill = st.done.length ? '<span class="sp-pill ok">Delivering</span>' : '<span class="sp-pill wip">Baseline in progress</span>';
+    var delivered = st.done.length
+      ? '<div class="sp-delivered">' + st.done.map(function (x) {
+          return '<div class="sp-stat"><b class="sp-num">' + qty(x) + '</b><span>' + esc(x.label) + '</span><small>' + esc(x.detail || placeOf(x)) + '</small></div>';
+        }).join("") + '</div>'
+      : '<p class="sp-empty">First results for this area will appear after the next reporting cycle.</p>';
+    var next = st.next.length
+      ? '<ul class="sp-next">' + st.next.map(function (x) { return '<li>' + esc(x.label) + '<span class="sp-pill wip">Collecting</span></li>'; }).join("") + '</ul>'
+      : '<p class="sp-empty">All indicators reporting.</p>';
+    panelEl.innerHTML =
+      '<div class="sp-panel-head"><h3>' + esc(f.name) + '</h3>' + pill + '</div>' +
+      '<p class="sp-panel-blurb">' + esc(f.blurb) + '</p>' +
+      '<div class="sp-panel-cols"><div><div class="sp-col-title">Delivered</div>' + delivered + '</div>' +
+      '<div><div class="sp-col-title">Measuring next</div>' + next + '</div></div>';
+  }
+  tabsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".sp-tab"); if (b) showFocus(b.getAttribute("data-focus"));
+  });
+  tabsEl.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var tabs = [].slice.call(tabsEl.children), i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+    n.focus(); showFocus(n.getAttribute("data-focus")); e.preventDefault();
+  });
+  showFocus(D.focusAreas[0].id);
+
+  /* Count-up when the headline numbers scroll into view */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var nums = root.querySelectorAll(".sp-kpi-num");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, target = +el.getAttribute("data-target"), t0 = null;
+        (function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 1100, 1);
+          el.textContent = fmt(Math.round((1 - Math.pow(1 - p, 3)) * target));
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: 0.4 });
+    [].forEach.call(nums, function (n) { n.textContent = "0"; io.observe(n); });
+  }
+})();
 </script>
+</div>
+<!-- ===================== SPORA IMPACT DASHBOARD — END ===================== -->
+
 </body>
 </html>
