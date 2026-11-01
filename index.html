@@ -286,8 +286,8 @@
     <div class="sp-card sp-band dark">
       <h3>Help us grow these numbers</h3>
       <p>Your contribution opens digital labs, trains teachers and keeps students in school.</p>
-      <a class="sp-btn light" href="https://www.sporanetwork.org/donate">Donate</a>
-      <a class="sp-btn" href="https://www.sporanetwork.org/getinvolved">Get involved</a>
+      <a class="sp-btn light" href="https://www.sporanetwork.org/donate" target="_blank" rel="noopener">Donate</a>
+      <a class="sp-btn" href="https://www.sporanetwork.org/getinvolved" target="_blank" rel="noopener">Get involved</a>
     </div>
   </section>
 
@@ -479,7 +479,7 @@
       items.map(function (x) { return '<li>' + esc((x.shortBy && x.shortBy[s.id]) || x.short || (fmt(x.value) + " " + x.label.toLowerCase())) + '</li>'; }).join("") + '</ul></div>';
     var needs = '<div class="sp-needs-col"><div class="sp-col-title">What the school still needs</div>' +
       (s.needs && s.needs.length ? '<ul>' + s.needs.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>' +
-        '<a class="sp-pipe-cta" href="' + DONATE_URL + '">Help meet these needs →</a>' : '<p class="sp-empty">Needs assessment coming soon.</p>') + '</div>';
+        '<a class="sp-pipe-cta" href="' + DONATE_URL + '" target="_blank" rel="noopener">Help meet these needs →</a>' : '<p class="sp-empty">Needs assessment coming soon.</p>') + '</div>';
     return '<article class="sp-card sp-school">' +
       '<div class="sp-school-head"><div>' + status +
         '<h3>' + esc(s.name) + '</h3><div class="sp-school-place">' + esc(s.place) +
@@ -508,7 +508,7 @@
       '<div class="sp-school-facts">' + s.facts.map(function (f) { return '<span class="sp-tag">' + esc(f) + '</span>'; }).join("") + '</div>' +
       '<div class="sp-school-students"><b class="sp-num">' + fmt(s.students) + '</b><span>students enrolled</span></div>' +
       '<div class="sp-col-title">Top needs</div><ul>' + s.needs.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>' +
-      '<a class="sp-pipe-cta" href="' + DONATE_URL + '">Support this school →</a></article>';
+      '<a class="sp-pipe-cta" href="' + DONATE_URL + '" target="_blank" rel="noopener">Support this school →</a></article>';
   }).join("");
 
   /* Focus areas */
