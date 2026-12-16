@@ -1,3 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spora Impact Dashboard</title>
+<!-- Standalone preview only. On sporanetwork.org the site's own fonts (Mokoto / IBM Plex Sans KR) are used automatically. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f5ede8; }
+</style>
+</head>
+<body>
+
 <!-- =====================================================================
      SPORA IMPACT DASHBOARD — START
      To publish: in Squarespace, edit the Impact & Learning page, add a
@@ -90,6 +104,10 @@
   #spora-impact .sp-community h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
   #spora-impact .sp-community ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   #spora-impact .sp-community li { font-size: 14px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
+  #spora-impact .sp-req-title { margin: 28px 0 12px; }
+  #spora-impact .sp-req-num { flex-wrap: wrap; }
+  #spora-impact .sp-school-students.sp-req-num b { font-size: 20px; white-space: nowrap; letter-spacing: 0; }
+  #spora-impact .sp-req-detail { font-size: 13.5px; color: var(--sp-ink-soft); margin: 10px 0 0; line-height: 1.5; }
   #spora-impact .sp-community li::before { content: "✓"; position: absolute; left: 0; color: var(--sp-ok); font-weight: 700; }
 
   /* ---------- schools ---------- */
@@ -249,6 +267,8 @@
       <p class="sp-lede">Solar street lights and clean water for the towns around our partner schools, so families, not just students, benefit.</p>
     </div>
     <div class="sp-communities" data-sp="communities"></div>
+    <div class="sp-col-title sp-req-title">Community requests</div>
+    <div class="sp-pipe" data-sp="commreq"></div>
   </section>
 
   <!-- Focus areas -->
@@ -297,7 +317,7 @@
 (function () {
   /* ================== EDIT DATA HERE ================== */
   var SPORA_DATA = {
-    asOf: "November 2026",
+    asOf: "December 2026",
 
     /* confirmed: true once the school's profile form is in and Spora's actions there are confirmed.
        facts / needs come from the school's Rural School Services & Needs Assessment form. */
@@ -353,8 +373,23 @@
       { name: "Destiny Builders Group of Schools", place: "Oloruta, Odugbe, Ado-Odo/Ota, Ogun State", students: 150,
         facts: ["Private school", "Founded 2019", "9 staff", "5 classrooms"],
         needs: ["Completing four classrooms under construction", "Solar street lights", "Water access", "Marker boards and a photocopier", "A computer lab and library"],
-        tags: ["classrooms", "power", "water", "computers", "library"] }
+        tags: ["classrooms", "power", "water", "computers", "library"] },
+      { name: "Ansar-Ud-Deen Practicing School 1", place: "Iganmode Road, Ota, Ogun State", students: 355,
+        facts: ["Public school", "Founded 1946", "8 staff", "5 classrooms"],
+        needs: ["Renovation of a five-classroom block", "Renovation of the security house", "Standard computer facilities", "Chairs and tables for teachers", "A school feeding program"],
+        tags: ["classrooms", "computers", "furniture", "feeding"] },
+      { name: "Ebenezer African Church School II", place: "Ewupe, Ota, Ogun State", students: 256,
+        facts: ["Public school", "Founded 2015", "5 staff", "5 classrooms"],
+        needs: ["Renovation of five classrooms and the headteacher's office", "Chairs and tables for pupils", "A computer lab", "A school library", "A school feeding program"],
+        tags: ["classrooms", "furniture", "computers", "library", "feeding"] }
     ],
+    /* Communities that have formally requested a project. Not counted in the impact totals. */
+    communityRequests: [
+      { name: "Tonkere Olutedo Town", place: "Ayedaade Local Government Area, Osun State", residents: "80,000–100,000",
+        request: "2 to 3 solar-powered boreholes for clean, safe drinking water",
+        detail: "Requested by HRM Oba Matthew Aremu, the Olutedo of Tonkere, on behalf of the community, which has offered local support to protect and maintain the project." }
+    ],
+
     needLabels: { water: "Water access", power: "Electricity / solar", computers: "Computer lab", library: "Library", feeding: "School feeding",
                   sanitation: "Toilets", classrooms: "Classroom building", fence: "Security fence", furniture: "Desks & chairs", teachers: "More teachers" },
 
@@ -489,6 +524,16 @@
       '</article>';
   }).join("");
 
+  /* Community requests */
+  $("commreq").innerHTML = (D.communityRequests || []).map(function (c) {
+    return '<article class="sp-card sp-pipe-card"><span class="sp-pill wip">Community request · next project</span>' +
+      '<h3>' + esc(c.name) + '</h3><div class="sp-school-place">' + esc(c.place) + '</div>' +
+      '<div class="sp-school-students sp-req-num"><b>' + esc(c.residents) + '</b><span>residents</span></div>' +
+      '<div class="sp-col-title">Request</div><ul><li>' + esc(c.request) + '</li></ul>' +
+      '<p class="sp-req-detail">' + esc(c.detail) + '</p>' +
+      '<a class="sp-pipe-cta" href="' + DONATE_URL + '" target="_blank" rel="noopener">Support this community →</a></article>';
+  }).join("");
+
   /* Pipeline schools */
   var P = D.pipeline || [];
   var pipeStudents = P.reduce(function (n, s) { return n + (s.students || 0); }, 0);
@@ -583,3 +628,6 @@
 </script>
 </div>
 <!-- ===================== SPORA IMPACT DASHBOARD — END ===================== -->
+
+</body>
+</html>
