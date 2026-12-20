@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Spora Impact Dashboard</title>
-<!-- Standalone preview only. On sporanetwork.org the site's own fonts (Mokoto / IBM Plex Sans KR) are used automatically. -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Michroma&display=swap" rel="stylesheet">
 <style>
   body { margin: 0; background: #f5ede8; }
 </style>
@@ -19,28 +17,29 @@
      END comment. (Scripts in Code blocks need a Business plan or higher.)
 
      To update numbers: edit only the SPORA_DATA object in the <script>
-     near the bottom. Every number, school card, focus-area panel and the
-     project log are built from it, so each figure lives in one place.
+     near the bottom. Every number, school profile, community card and
+     focus-area panel is built from it, so each figure lives in one place.
      ===================================================================== -->
 <div id="spora-impact">
+<!-- IBM Plex Sans: the same font the rest of sporanetwork.org uses (already loaded site-wide; repeated here so the block works on any page) -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   #spora-impact {
-    --sp-ink: #2e433a;
-    --sp-ink-soft: #52625a;
+    --sp-ink: #1f2a25;
+    --sp-ink-soft: #4a5450;
     --sp-muted: #7f877c;
     --sp-cream: #f5ede8;
     --sp-card: #fffaf6;
-    --sp-line: #e2d6cc;
+    --sp-line: #e4d8cf;
     --sp-sage: #6e7868;
     --sp-forest: #2e433a;
     --sp-ok: #3d6a4c;
     --sp-ok-soft: #e2ebe2;
     --sp-gold: #9a6a1f;
     --sp-gold-soft: #f4e5c9;
-    --sp-display: "mokoto-7gtgkd", "Michroma", "Arial Black", sans-serif;
-    --sp-body: "ibm-plex-sans-kr-idgb3l", "IBM Plex Sans", system-ui, sans-serif;
+    --sp-font: "IBM Plex Sans", system-ui, sans-serif;
 
-    font-family: var(--sp-body);
+    font-family: var(--sp-font);
     color: var(--sp-ink);
     background: var(--sp-cream);
     line-height: 1.5;
@@ -50,64 +49,59 @@
     box-sizing: border-box;
   }
   #spora-impact *, #spora-impact *::before, #spora-impact *::after { box-sizing: border-box; }
-  #spora-impact h2, #spora-impact h3, #spora-impact h4, #spora-impact p { margin: 0; padding: 0; }
+  #spora-impact h2, #spora-impact h3, #spora-impact h4, #spora-impact p { margin: 0; padding: 0; font-family: var(--sp-font); letter-spacing: normal; text-transform: none; }
   #spora-impact a { color: inherit; }
 
   /* ---------- shared ---------- */
-  #spora-impact .sp-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-sage); margin-bottom: 10px; }
-  #spora-impact .sp-h2 { font-family: var(--sp-display); font-weight: 400; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; text-transform: uppercase; color: var(--sp-ink); margin-bottom: 8px; }
-  #spora-impact .sp-lede { font-size: 16px; color: var(--sp-ink-soft); max-width: 640px; }
-  #spora-impact .sp-section { margin-top: 56px; }
+  #spora-impact .sp-eyebrow { font-size: 13px; font-weight: 600; color: var(--sp-gold); margin-bottom: 8px; }
+  #spora-impact .sp-h2 { font-weight: 700; font-size: clamp(22px, 2.6vw, 26px); line-height: 1.15; color: var(--sp-ink); margin-bottom: 8px; }
+  #spora-impact .sp-lede { font-size: 16.5px; color: var(--sp-ink-soft); max-width: 680px; }
+  #spora-impact .sp-section { margin-top: 56px; scroll-margin-top: 90px; }
   #spora-impact .sp-section-head { margin-bottom: 20px; }
-  #spora-impact .sp-card { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 14px; }
+  #spora-impact .sp-card { background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: 12px; }
   #spora-impact .sp-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
   #spora-impact .sp-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   #spora-impact .sp-pill.ok { background: var(--sp-ok-soft); color: var(--sp-ok); }
   #spora-impact .sp-pill.wip { background: var(--sp-gold-soft); color: var(--sp-gold); }
   #spora-impact .sp-num { font-variant-numeric: tabular-nums; }
-  #spora-impact .sp-section { scroll-margin-top: 90px; }
 
   /* ---------- section links ---------- */
   #spora-impact .sp-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--sp-line); }
-  #spora-impact .sp-nav a { font-size: 13px; font-weight: 500; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--sp-line); background: var(--sp-card); color: var(--sp-ink); }
+  #spora-impact .sp-nav a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--sp-line); background: var(--sp-card); color: var(--sp-ink); }
   #spora-impact .sp-nav a:hover { border-color: var(--sp-sage); }
   #spora-impact .sp-nav a:focus-visible { outline: 2px solid var(--sp-forest); outline-offset: 2px; }
 
   /* ---------- hero ---------- */
   #spora-impact .sp-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--sp-line); }
-  #spora-impact .sp-hero h2 { font-family: var(--sp-display); font-weight: 400; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.1; text-transform: uppercase; margin-bottom: 12px; }
+  #spora-impact .sp-hero h2 { font-weight: 700; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.12; margin-bottom: 12px; }
   #spora-impact .sp-asof { font-size: 13px; color: var(--sp-muted); text-align: right; }
   #spora-impact .sp-asof strong { display: block; color: var(--sp-ink); font-size: 15px; font-weight: 600; }
 
   /* ---------- KPIs ---------- */
   #spora-impact .sp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
   #spora-impact .sp-kpi { padding: 22px 20px 18px; }
-  #spora-impact .sp-kpi-num { font-family: var(--sp-display); font-size: clamp(36px, 4.6vw, 52px); line-height: 1; margin-bottom: 10px; color: var(--sp-forest); }
-  #spora-impact .sp-kpi-label { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-  #spora-impact .sp-kpi-note { font-size: 13px; color: var(--sp-muted); }
+  #spora-impact .sp-kpi-num { font-weight: 700; font-size: clamp(34px, 4vw, 44px); line-height: 1; margin-bottom: 10px; color: var(--sp-forest); }
+  #spora-impact .sp-kpi-label { font-size: 15.5px; font-weight: 600; margin-bottom: 4px; }
+  #spora-impact .sp-kpi-note { font-size: 13.5px; color: var(--sp-muted); }
 
   /* ---------- overall impact ---------- */
   #spora-impact .sp-impact { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 14px; margin-top: 28px; }
   #spora-impact .sp-impact-card { padding: 24px 22px 20px; }
-  #spora-impact .sp-impact-num { font-family: var(--sp-display); font-size: clamp(40px, 5.4vw, 62px); line-height: 1; margin-bottom: 12px; color: var(--sp-forest); white-space: nowrap; }
+  #spora-impact .sp-impact-num { font-weight: 700; font-size: clamp(40px, 5vw, 56px); line-height: 1; margin-bottom: 12px; color: var(--sp-forest); white-space: nowrap; }
   #spora-impact .sp-impact-num .sp-kpi-num { font-size: inherit; margin: 0; color: inherit; }
   #spora-impact .sp-approx { font-size: .6em; vertical-align: .25em; margin-right: 2px; opacity: .7; }
   #spora-impact .sp-impact-total { background: var(--sp-forest); border-color: var(--sp-forest); color: var(--sp-cream); }
   #spora-impact .sp-impact-total .sp-impact-num { color: var(--sp-cream); }
   #spora-impact .sp-impact-total .sp-kpi-note { color: rgba(245,237,232,.75); }
-  #spora-impact .sp-cohort { margin-top: 12px; padding: 12px 18px; border-radius: 10px; background: var(--sp-ok-soft); color: var(--sp-ok); font-size: 14px; }
+  #spora-impact .sp-cohort { margin-top: 12px; padding: 12px 18px; border-radius: 10px; background: var(--sp-ok-soft); color: var(--sp-ok); font-size: 14.5px; }
   #spora-impact .sp-cohort b { font-weight: 600; }
 
   /* ---------- communities ---------- */
   #spora-impact .sp-communities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   #spora-impact .sp-community { padding: 20px; }
-  #spora-impact .sp-community h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  #spora-impact .sp-community h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
   #spora-impact .sp-community ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  #spora-impact .sp-community li { font-size: 14px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
-  #spora-impact .sp-req-title { margin: 28px 0 12px; }
-  #spora-impact .sp-req-num { flex-wrap: wrap; }
-  #spora-impact .sp-school-students.sp-req-num b { font-size: 20px; white-space: nowrap; letter-spacing: 0; }
-  #spora-impact .sp-req-detail { font-size: 13.5px; color: var(--sp-ink-soft); margin: 10px 0 0; line-height: 1.5; }
+  #spora-impact .sp-community li { font-size: 14.5px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
   #spora-impact .sp-community li::before { content: "✓"; position: absolute; left: 0; color: var(--sp-ok); font-weight: 700; }
 
   /* ---------- schools ---------- */
@@ -118,43 +112,42 @@
   #spora-impact .sp-school-head h3 { font-size: 20px; }
   #spora-impact .sp-school-head .sp-school-facts { margin-bottom: 0; }
   #spora-impact .sp-school-head .sp-school-students { border: 0; padding: 0; margin: 0; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
-  #spora-impact .sp-school-head .sp-school-students b { font-size: 40px; line-height: 1; }
+  #spora-impact .sp-school-head .sp-school-students b { font-size: 38px; line-height: 1; }
   #spora-impact .sp-school-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  #spora-impact .sp-done, #spora-impact .sp-needs-col { border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
+  #spora-impact .sp-done, #spora-impact .sp-needs-col { border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; }
   #spora-impact .sp-done { background: var(--sp-ok-soft); }
   #spora-impact .sp-done .sp-col-title { color: var(--sp-ok); }
   #spora-impact .sp-needs-col { background: #fbf2e1; }
   #spora-impact .sp-needs-col .sp-col-title { color: var(--sp-gold); }
   #spora-impact .sp-school .sp-needs-col li::before { content: "•"; color: var(--sp-gold); }
   #spora-impact .sp-school .sp-done li { color: var(--sp-ink); }
-  #spora-impact .sp-school h3 { font-size: 18px; font-weight: 600; line-height: 1.3; }
-  #spora-impact .sp-school-place { font-size: 13px; color: var(--sp-muted); margin-bottom: 14px; }
+  #spora-impact .sp-school h3 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+  #spora-impact .sp-school-place { font-size: 13.5px; color: var(--sp-muted); margin-bottom: 14px; }
   #spora-impact .sp-school-students { display: flex; align-items: baseline; gap: 8px; padding: 12px 0; border-top: 1px solid var(--sp-line); border-bottom: 1px solid var(--sp-line); margin-bottom: 14px; }
-  #spora-impact .sp-school-students b { font-family: var(--sp-display); font-weight: 400; font-size: 28px; }
-  #spora-impact .sp-school-students span { font-size: 13px; color: var(--sp-ink-soft); }
-  #spora-impact .sp-school-students.wip b { font-family: var(--sp-body); font-size: 15px; font-weight: 500; color: var(--sp-gold); }
+  #spora-impact .sp-school-students b { font-weight: 700; font-size: 28px; }
+  #spora-impact .sp-school-students span { font-size: 13.5px; color: var(--sp-ink-soft); }
   #spora-impact .sp-school ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  #spora-impact .sp-school li { font-size: 14px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
+  #spora-impact .sp-school li { font-size: 15px; padding-left: 22px; position: relative; color: var(--sp-ink-soft); }
   #spora-impact .sp-school li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--sp-ok); font-weight: 700; }
   #spora-impact .sp-school-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  #spora-impact .sp-school-link { font-weight: 500; color: var(--sp-sage); text-decoration: none; }
+  #spora-impact .sp-school-link { font-weight: 600; color: var(--sp-sage); text-decoration: none; }
   #spora-impact .sp-school-link:hover { text-decoration: underline; }
 
   /* ---------- pipeline ---------- */
   #spora-impact .sp-needbars-card { padding: 20px 22px; margin-bottom: 14px; }
   #spora-impact .sp-needbars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
-  #spora-impact .sp-needbar { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 12px; font-size: 14px; }
+  #spora-impact .sp-needbar { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 12px; font-size: 14.5px; }
   #spora-impact .sp-needbar-track { height: 8px; border-radius: 4px; background: var(--sp-line); overflow: hidden; }
-  #spora-impact .sp-needbar-track i { display: block; height: 100%; border-radius: 4px; background: var(--sp-gold); }
-  #spora-impact .sp-needbar small { font-size: 12px; color: var(--sp-muted); text-align: right; }
+  #spora-impact .sp-needbar-track i { display: block; height: 100%; border-radius: 4px; background: #d9b46a; }
+  #spora-impact .sp-needbar small { font-size: 12.5px; color: var(--sp-muted); text-align: right; }
   #spora-impact .sp-pipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   #spora-impact .sp-pipe-card { padding: 20px; display: flex; flex-direction: column; }
   #spora-impact .sp-pipe-card > .sp-pill { align-self: flex-start; margin-bottom: 10px; }
   #spora-impact .sp-pipe-card h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
   #spora-impact .sp-pipe-card ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  #spora-impact .sp-pipe-card li { font-size: 14px; color: var(--sp-ink-soft); padding-left: 16px; position: relative; }
+  #spora-impact .sp-pipe-card li { font-size: 14.5px; color: var(--sp-ink-soft); padding-left: 16px; position: relative; }
   #spora-impact .sp-pipe-card li::before { content: "•"; position: absolute; left: 2px; color: var(--sp-gold); }
-  #spora-impact .sp-pipe-cta { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--sp-forest); text-decoration: none; }
+  #spora-impact .sp-pipe-cta { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--sp-forest); text-decoration: none; }
   #spora-impact .sp-pipe-cta:hover { text-decoration: underline; }
 
   /* ---------- focus areas ---------- */
@@ -163,43 +156,43 @@
   #spora-impact .sp-tab:hover { border-color: var(--sp-sage); }
   #spora-impact .sp-tab:focus-visible { outline: 2px solid var(--sp-forest); outline-offset: 2px; }
   #spora-impact .sp-tab[aria-selected="true"] { background: var(--sp-forest); border-color: var(--sp-forest); color: var(--sp-cream); }
-  #spora-impact .sp-tab-name { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; min-height: 2.6em; }
+  #spora-impact .sp-tab-name { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; min-height: 2.6em; }
   #spora-impact .sp-tab-meter { display: block; height: 4px; border-radius: 2px; background: var(--sp-line); overflow: hidden; margin-bottom: 6px; }
   #spora-impact .sp-tab-meter i { display: block; height: 100%; background: var(--sp-ok); border-radius: 2px; }
   #spora-impact .sp-tab[aria-selected="true"] .sp-tab-meter { background: rgba(245,237,232,.25); }
   #spora-impact .sp-tab[aria-selected="true"] .sp-tab-meter i { background: var(--sp-cream); }
-  #spora-impact .sp-tab-count { font-size: 12px; opacity: .8; }
+  #spora-impact .sp-tab-count { font-size: 12.5px; opacity: .8; }
 
   #spora-impact .sp-panel { padding: 26px 26px 24px; }
   #spora-impact .sp-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-  #spora-impact .sp-panel-head h3 { font-size: 22px; font-weight: 600; }
-  #spora-impact .sp-panel-blurb { font-size: 15px; color: var(--sp-ink-soft); max-width: 720px; margin-bottom: 22px; }
+  #spora-impact .sp-panel-head h3 { font-size: 22px; font-weight: 700; }
+  #spora-impact .sp-panel-blurb { font-size: 15.5px; color: var(--sp-ink-soft); max-width: 720px; margin-bottom: 22px; }
   #spora-impact .sp-panel-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; }
-  #spora-impact .sp-col-title { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sp-muted); margin-bottom: 10px; }
+  #spora-impact .sp-col-title { font-size: 13px; font-weight: 600; color: var(--sp-muted); margin-bottom: 10px; }
   #spora-impact .sp-delivered { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   #spora-impact .sp-stat { border: 1px solid var(--sp-line); border-radius: 10px; padding: 12px 14px; background: #fff; }
-  #spora-impact .sp-stat b { display: block; font-family: var(--sp-display); font-weight: 400; font-size: 26px; line-height: 1.1; margin-bottom: 4px; }
-  #spora-impact .sp-stat span { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
-  #spora-impact .sp-stat small { display: block; font-size: 12px; color: var(--sp-muted); margin-top: 4px; }
+  #spora-impact .sp-stat b { display: block; font-weight: 700; font-size: 26px; line-height: 1.1; margin-bottom: 4px; }
+  #spora-impact .sp-stat span { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.35; }
+  #spora-impact .sp-stat small { display: block; font-size: 12.5px; color: var(--sp-muted); margin-top: 4px; }
   #spora-impact .sp-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  #spora-impact .sp-next li { font-size: 14px; display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border: 1px dashed #d9c39a; border-radius: 10px; background: #fdf7ec; }
-  #spora-impact .sp-empty { font-size: 14px; color: var(--sp-muted); font-style: italic; padding: 12px 0; }
+  #spora-impact .sp-next li { font-size: 14.5px; display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; border: 1px dashed #d9c39a; border-radius: 10px; background: #fdf7ec; }
+  #spora-impact .sp-empty { font-size: 14.5px; color: var(--sp-muted); font-style: italic; padding: 12px 0; }
 
-  #spora-impact .sp-tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--sp-cream); color: var(--sp-ink-soft); white-space: nowrap; }
+  #spora-impact .sp-tag { display: inline-block; font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--sp-cream); color: var(--sp-ink-soft); white-space: nowrap; }
 
   /* ---------- footer band ---------- */
   #spora-impact .sp-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   #spora-impact .sp-band { padding: 26px; }
   #spora-impact .sp-band.dark { background: var(--sp-forest); border-color: var(--sp-forest); color: var(--sp-cream); }
-  #spora-impact .sp-band h3 { font-family: var(--sp-display); font-weight: 400; font-size: 20px; text-transform: uppercase; margin-bottom: 10px; line-height: 1.25; }
-  #spora-impact .sp-band p { font-size: 15px; margin-bottom: 16px; }
+  #spora-impact .sp-band h3 { font-weight: 700; font-size: 22px; margin-bottom: 10px; line-height: 1.2; }
+  #spora-impact .sp-band p { font-size: 15.5px; margin-bottom: 16px; }
   #spora-impact .sp-band.dark p { color: rgba(245,237,232,.82); }
-  #spora-impact .sp-btn { display: inline-block; font-family: var(--sp-display); font-size: 14px; text-transform: uppercase; text-decoration: none; padding: 12px 22px; border-radius: 4px; background: var(--sp-sage); color: var(--sp-cream); margin-right: 8px; margin-top: 4px; }
-  #spora-impact .sp-btn.light { background: var(--sp-cream); color: var(--sp-forest); }
+  #spora-impact .sp-btn { display: inline-block; font-family: var(--sp-font); font-size: 15px; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 4px; background: var(--sp-sage); color: var(--sp-cream); margin-right: 8px; margin-top: 4px; }
+  #spora-impact .sp-btn.light { background: #d9b46a; color: var(--sp-ink); }
   #spora-impact .sp-btn:hover { opacity: .9; }
   #spora-impact .sp-map { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   #spora-impact .sp-map .sp-pill.ok { font-size: 13px; }
-  #spora-impact .sp-method { margin-top: 28px; font-size: 13px; color: var(--sp-muted); border-top: 1px solid var(--sp-line); padding-top: 16px; }
+  #spora-impact .sp-method { margin-top: 28px; font-size: 13.5px; color: var(--sp-muted); border-top: 1px solid var(--sp-line); padding-top: 16px; }
 
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
@@ -227,8 +220,8 @@
   <!-- Hero -->
   <header class="sp-hero">
     <div>
-      <div class="sp-eyebrow">Impact dashboard · Ogun State, Nigeria</div>
-      <h2>Every number<br>tells a story</h2>
+      <div class="sp-eyebrow">Impact dashboard · Nigeria</div>
+      <h2>Every number tells a story</h2>
       <p class="sp-lede">What your gifts, mentorship and partnerships have delivered in Spora's partner schools and communities, and what we're measuring next.</p>
     </div>
     <div class="sp-asof">Data as of<strong data-sp="asof"></strong></div>
@@ -267,8 +260,6 @@
       <p class="sp-lede">Solar street lights and clean water for the towns around our partner schools, so families, not just students, benefit.</p>
     </div>
     <div class="sp-communities" data-sp="communities"></div>
-    <div class="sp-col-title sp-req-title">Community requests</div>
-    <div class="sp-pipe" data-sp="commreq"></div>
   </section>
 
   <!-- Focus areas -->
@@ -383,12 +374,6 @@
         needs: ["Renovation of five classrooms and the headteacher's office", "Chairs and tables for pupils", "A computer lab", "A school library", "A school feeding program"],
         tags: ["classrooms", "furniture", "computers", "library", "feeding"] }
     ],
-    /* Communities that have formally requested a project. Not counted in the impact totals. */
-    communityRequests: [
-      { name: "Tonkere Olutedo Town", place: "Ayedaade Local Government Area, Osun State", residents: "80,000–100,000",
-        request: "2 to 3 solar-powered boreholes for clean, safe drinking water",
-        detail: "Requested by HRM Oba Matthew Aremu, the Olutedo of Tonkere, on behalf of the community, which has offered local support to protect and maintain the project." }
-    ],
 
     needLabels: { water: "Water access", power: "Electricity / solar", computers: "Computer lab", library: "Library", feeding: "School feeding",
                   sanitation: "Toilets", classrooms: "Classroom building", fence: "Security fence", furniture: "Desks & chairs", teachers: "More teachers" },
@@ -500,12 +485,12 @@
       '<div class="sp-kpi-note">' + esc(m.detail || placeOf(m)) + '</div></div>';
   }).join("");
 
-  /* School cards */
+  /* School profiles */
   $("schools").innerHTML = D.schools.map(function (s) {
-    var items = reported.filter(function (x) { return x.schools.indexOf(s.id) > -1 && x.label !== "Students reached"; });
+    var items = reported.filter(function (x) { return x.schools.indexOf(s.id) > -1; });
     var students = s.students != null
       ? '<div class="sp-school-students"><b class="sp-num">' + fmt(s.students) + '</b><span>students enrolled</span></div>'
-      : '<div class="sp-school-students wip"><b>Enrollment being collected</b></div>';
+      : '<div class="sp-school-students"><span>Enrollment being collected</span></div>';
     var status = s.confirmed
       ? '<span class="sp-pill ok">Confirmed by school form</span>'
       : '<span class="sp-pill wip">Awaiting school form</span>';
@@ -522,16 +507,6 @@
       '</div>' + students + '</div>' +
       '<div class="sp-school-cols">' + done + needs + '</div>' +
       '</article>';
-  }).join("");
-
-  /* Community requests */
-  $("commreq").innerHTML = (D.communityRequests || []).map(function (c) {
-    return '<article class="sp-card sp-pipe-card"><span class="sp-pill wip">Community request · next project</span>' +
-      '<h3>' + esc(c.name) + '</h3><div class="sp-school-place">' + esc(c.place) + '</div>' +
-      '<div class="sp-school-students sp-req-num"><b>' + esc(c.residents) + '</b><span>residents</span></div>' +
-      '<div class="sp-col-title">Request</div><ul><li>' + esc(c.request) + '</li></ul>' +
-      '<p class="sp-req-detail">' + esc(c.detail) + '</p>' +
-      '<a class="sp-pipe-cta" href="' + DONATE_URL + '" target="_blank" rel="noopener">Support this community →</a></article>';
   }).join("");
 
   /* Pipeline schools */
